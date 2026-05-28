@@ -1,0 +1,184 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="theme-color" content="#080c1d">
+    <title>PrismConvert | Modern Image Converter</title>
+    <meta
+      name="description"
+      content="Convert images quickly between PNG, JPG, WEBP, BMP and TIFF with PrismConvert."
+    >
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link
+      href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    >
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/styles.css') }}">
+    <script src="{{ url_for('static', filename='js/app.js') }}" defer></script>
+  </head>
+  <body>
+    <div class="ambient ambient-one"></div>
+    <div class="ambient ambient-two"></div>
+    <div class="mesh-grid" aria-hidden="true"></div>
+
+    <header class="site-header">
+      <a class="brand" href="/" aria-label="PrismConvert home">
+        <span class="brand-mark"><span></span></span>
+        <span>PrismConvert</span>
+      </a>
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#converter">Converter</a>
+        <a href="#features">Features</a>
+        <a href="#formats">Formats</a>
+      </nav>
+      <a class="header-action" href="#converter">Start converting</a>
+    </header>
+
+    <main>
+      <section class="hero">
+        <div class="hero-copy">
+          <p class="eyebrow"><span></span> Next-generation image toolkit</p>
+          <h1>Transform images in a <span>new dimension.</span></h1>
+          <p class="hero-description">
+            Convert, resize and optimize images in seconds through a clean,
+            secure workflow designed for creators and teams.
+          </p>
+          <div class="hero-actions">
+            <a class="primary-button" href="#converter">Convert an image</a>
+            <a class="secondary-button" href="#features">Explore features</a>
+          </div>
+          <dl class="stats">
+            <div><dt>5</dt><dd>Output formats</dd></div>
+            <div><dt>20 MB</dt><dd>Upload limit</dd></div>
+            <div><dt>100%</dt><dd>Instant download</dd></div>
+          </dl>
+        </div>
+
+        <div class="hero-visual" aria-hidden="true">
+          <div class="orbit orbit-large"></div>
+          <div class="orbit orbit-small"></div>
+          <div class="cube-card">
+            <div class="floating-chip chip-source">PNG</div>
+            <div class="preview-panel">
+              <div class="preview-top">
+                <span></span><span></span><span></span>
+              </div>
+              <div class="preview-image">
+                <div class="preview-glow"></div>
+                <div class="mountain-one"></div>
+                <div class="mountain-two"></div>
+                <div class="sun"></div>
+              </div>
+              <div class="processing-line"><span></span></div>
+            </div>
+            <div class="floating-chip chip-result">WEBP <strong>Ready</strong></div>
+          </div>
+        </div>
+      </section>
+
+      <section class="converter-section" id="converter">
+        <div class="section-heading">
+          <p class="eyebrow">Convert now</p>
+          <h2>Drop. Configure. Download.</h2>
+        </div>
+
+        <form class="converter-card" id="converter-form" enctype="multipart/form-data">
+          <label class="drop-zone" id="drop-zone" for="image-input">
+            <input id="image-input" name="image" type="file" accept="image/*" required>
+            <span class="upload-icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M12 16V4m0 0L7 9m5-5 5 5M4 17v3h16v-3"/>
+              </svg>
+            </span>
+            <strong id="drop-title">Drag and drop your image</strong>
+            <span id="drop-caption">or click to browse - up to 20 MB</span>
+            <span class="selected-file" id="selected-file" hidden></span>
+          </label>
+
+          <div class="controls-panel">
+            <div class="format-field">
+              <label for="format">Convert to</label>
+              <select id="format" name="format">
+                <option value="webp">WEBP</option>
+                <option value="jpg">JPG</option>
+                <option value="png">PNG</option>
+                <option value="bmp">BMP</option>
+                <option value="tiff">TIFF</option>
+              </select>
+            </div>
+
+            <div class="quality-field" id="quality-field">
+              <div class="field-label">
+                <label for="quality">Quality</label>
+                <output id="quality-output" for="quality">90%</output>
+              </div>
+              <input id="quality" name="quality" type="range" min="20" max="100" value="90">
+            </div>
+
+            <fieldset class="resize-field">
+              <legend>Resize (optional)</legend>
+              <label>
+                <span>Width</span>
+                <input type="number" name="width" min="1" max="8000" placeholder="Auto">
+              </label>
+              <label>
+                <span>Height</span>
+                <input type="number" name="height" min="1" max="8000" placeholder="Auto">
+              </label>
+              <label class="checkbox">
+                <input type="checkbox" name="keep_aspect" checked>
+                <span>Preserve aspect ratio</span>
+              </label>
+            </fieldset>
+
+            <button class="convert-button" id="convert-button" type="submit">
+              <span>Convert image</span>
+              <svg viewBox="0 0 24 24" aria-hidden="true">
+                <path d="M5 12h14m-6-6 6 6-6 6"/>
+              </svg>
+            </button>
+            <p class="feedback" id="feedback" role="status" aria-live="polite"></p>
+          </div>
+        </form>
+      </section>
+
+      <section class="feature-section" id="features">
+        <div class="section-heading compact">
+          <p class="eyebrow">Built for speed</p>
+          <h2>Everything you need to deliver the right image.</h2>
+        </div>
+        <div class="feature-grid">
+          <article>
+            <span class="feature-number">01</span>
+            <h3>Quality control</h3>
+            <p>Balance visual clarity and file size for JPG and WEBP exports.</p>
+          </article>
+          <article>
+            <span class="feature-number">02</span>
+            <h3>Smart resizing</h3>
+            <p>Adjust dimensions while preserving the original proportions.</p>
+          </article>
+          <article>
+            <span class="feature-number">03</span>
+            <h3>Private workflow</h3>
+            <p>Conversions run through your own Python-powered application.</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="formats" id="formats">
+        <p>Supported output formats</p>
+        <div>
+          <span>PNG</span><span>JPG</span><span>WEBP</span><span>BMP</span><span>TIFF</span>
+        </div>
+      </section>
+    </main>
+
+    <footer>
+      <span class="brand footer-brand"><span class="brand-mark"><span></span></span>PrismConvert</span>
+      <p>Modern image conversion, powered by Python.</p>
+    </footer>
+  </body>
+</html>
